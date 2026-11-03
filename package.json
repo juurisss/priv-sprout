@@ -1,0 +1,13 @@
+{
+  "name": "sprout-time-awareness",
+  "version": "2.0.0",
+  "description": "A local-first visual stopwatch and task companion for Android and the web.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/browser-smoke.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

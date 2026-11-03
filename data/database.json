@@ -1,0 +1,214 @@
+{
+  "tasks": [
+    {
+      "id": "task-ms1o0vdn-ebz9n7",
+      "title": "asdasd",
+      "scheduledTime": "now",
+      "goalDuration": 1200,
+      "status": "COMPLETED",
+      "elapsedTime": 15,
+      "startedAt": 1785062333147,
+      "pausedAt": null,
+      "order": 0,
+      "createdAt": "2026-07-26T10:38:53.147Z",
+      "completedAt": "2026-07-26T10:39:07.882Z"
+    },
+    {
+      "id": "task-ms1o0zi8-ckhsfh",
+      "title": "asd123",
+      "scheduledTime": "now",
+      "goalDuration": 1200,
+      "status": "IN_PROGRESS",
+      "elapsedTime": 5,
+      "startedAt": 1790509034828,
+      "pausedAt": null,
+      "order": 1,
+      "createdAt": "2026-07-26T10:38:58.496Z",
+      "completedAt": null
+    },
+    {
+      "id": "task-ms1o1mcg-hp2wzo",
+      "title": "asdasd",
+      "scheduledTime": "later",
+      "goalDuration": 1200,
+      "status": "COMPLETED",
+      "elapsedTime": 5634,
+      "startedAt": 1785062368096,
+      "pausedAt": null,
+      "order": 3,
+      "createdAt": "2026-07-26T10:39:28.096Z",
+      "completedAt": "2026-07-26T10:41:02.008Z"
+    }
+  ],
+  "settings": {
+    "volume": 70,
+    "brightness": 100,
+    "vibration": true,
+    "reminders": true,
+    "reminderInterval": 600,
+    "reducedMotion": false,
+    "demoMode": false,
+    "visualMetaphor": "balloon",
+    "dailyTasksGoal": 3,
+    "dailyMinutesGoal": 60,
+    "focusMode": "focus",
+    "customFocusMinutes": 30
+  },
+  "sessions": [
+    {
+      "id": "session-ms1nweo9-7d2qfc",
+      "taskId": "task-seed-1",
+      "event": "REMINDER_SHOWN",
+      "meta": {},
+      "timestamp": "2026-07-26T10:35:24.873Z"
+    },
+    {
+      "id": "session-ms1nyfwr-pbt93k",
+      "taskId": "task-seed-1",
+      "event": "TASK_PAUSED",
+      "meta": {
+        "elapsed": 7
+      },
+      "timestamp": "2026-07-26T10:36:59.787Z"
+    },
+    {
+      "id": "session-ms1nyw1x-79dc7o",
+      "taskId": "task-ms1nyw1h-ahq7w7",
+      "event": "TASK_STARTED",
+      "meta": {},
+      "timestamp": "2026-07-26T10:37:20.709Z"
+    },
+    {
+      "id": "session-ms1o0vdz-8czpnj",
+      "taskId": "task-ms1o0vdn-ebz9n7",
+      "event": "TASK_STARTED",
+      "meta": {},
+      "timestamp": "2026-07-26T10:38:53.159Z"
+    },
+    {
+      "id": "session-ms1o16rb-s81v82",
+      "taskId": "task-ms1o0vdn-ebz9n7",
+      "event": "TASK_COMPLETED",
+      "meta": {
+        "elapsed": 15,
+        "goal": 1200
+      },
+      "timestamp": "2026-07-26T10:39:07.895Z"
+    },
+    {
+      "id": "session-ms1o18nb-gevjpc",
+      "taskId": "task-ms1o0zi8-ckhsfh",
+      "event": "TASK_PAUSED",
+      "meta": {
+        "elapsed": 2
+      },
+      "timestamp": "2026-07-26T10:39:10.343Z"
+    },
+    {
+      "id": "session-ms1o1mcq-p1p56n",
+      "taskId": "task-ms1o1mcg-hp2wzo",
+      "event": "TASK_STARTED",
+      "meta": {},
+      "timestamp": "2026-07-26T10:39:28.106Z"
+    },
+    {
+      "id": "session-ms1o1u4z-vywz5t",
+      "taskId": "task-ms1o1mcg-hp2wzo",
+      "event": "REMINDER_SHOWN",
+      "meta": {},
+      "timestamp": "2026-07-26T10:39:38.195Z"
+    },
+    {
+      "id": "session-ms1o2obv-t44klm",
+      "taskId": "task-ms1o1mcg-hp2wzo",
+      "event": "REMINDER_ANSWERED",
+      "meta": {
+        "response": "still_working"
+      },
+      "timestamp": "2026-07-26T10:40:17.323Z"
+    },
+    {
+      "id": "session-ms1o34me-3d5wr7",
+      "taskId": "task-ms1o1mcg-hp2wzo",
+      "event": "REMINDER_SHOWN",
+      "meta": {},
+      "timestamp": "2026-07-26T10:40:38.438Z"
+    },
+    {
+      "id": "session-ms1o3mt0-fdvj5o",
+      "taskId": "task-ms1o1mcg-hp2wzo",
+      "event": "REMINDER_ANSWERED",
+      "meta": {
+        "response": "done"
+      },
+      "timestamp": "2026-07-26T10:41:02.004Z"
+    },
+    {
+      "id": "session-ms1o3mtc-2929rw",
+      "taskId": "task-ms1o1mcg-hp2wzo",
+      "event": "TASK_COMPLETED",
+      "meta": {
+        "elapsed": 5634,
+        "goal": 1200
+      },
+      "timestamp": "2026-07-26T10:41:02.016Z"
+    },
+    {
+      "id": "session-ms1o4fd1-dxu9kt",
+      "taskId": "task-ms1o155k-pxqb8c",
+      "event": "REMINDER_SHOWN",
+      "meta": {},
+      "timestamp": "2026-07-26T10:41:39.013Z"
+    },
+    {
+      "id": "session-ms1o556p-lsu8sy",
+      "taskId": "task-ms1o155k-pxqb8c",
+      "event": "REMINDER_ANSWERED",
+      "meta": {
+        "response": "still_working"
+      },
+      "timestamp": "2026-07-26T10:42:12.481Z"
+    },
+    {
+      "id": "session-ms1o5f11-j4fytf",
+      "taskId": "task-ms1o155k-pxqb8c",
+      "event": "REMINDER_SHOWN",
+      "meta": {},
+      "timestamp": "2026-07-26T10:42:25.237Z"
+    },
+    {
+      "id": "session-ms2n9wak-a6jan4",
+      "taskId": "task-ms1o155k-pxqb8c",
+      "event": "REMINDER_ANSWERED",
+      "meta": {
+        "response": "still_working"
+      },
+      "timestamp": "2026-07-27T03:05:40.796Z"
+    },
+    {
+      "id": "session-mujqtrdo-yd8k8l",
+      "taskId": "task-ms1o0zi8-ckhsfh",
+      "event": "REMINDER_SHOWN",
+      "meta": {
+        "reason": "paused_task"
+      },
+      "timestamp": "2026-09-27T11:36:36.060Z"
+    },
+    {
+      "id": "session-mujquh9i-l52mf9",
+      "taskId": "task-ms1o0zi8-ckhsfh",
+      "event": "TASK_PAUSED",
+      "meta": {
+        "elapsed": 5
+      },
+      "timestamp": "2026-09-27T11:37:09.606Z"
+    },
+    {
+      "id": "session-mujr9blx-itxcbp",
+      "taskId": "task-ms1o0zi8-ckhsfh",
+      "event": "REMINDER_SHOWN",
+      "meta": {},
+      "timestamp": "2026-09-27T11:48:42.118Z"
+    }
+  ]
+}

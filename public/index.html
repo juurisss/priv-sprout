@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#203e35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="A calm, visual stopwatch and task companion for noticing time as it passes.">
+  <title>Sprout — Time, made visible</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/mobile.css">
+</head>
+<body>
+  <section class="orientation-gate" id="orientationGate" aria-labelledby="rotateTitle" hidden>
+    <span class="rotate-phone" aria-hidden="true">↻</span>
+    <h1 id="rotateTitle">A little room to focus.</h1>
+    <p>Turn your phone sideways to use Sprout.</p>
+    <small>Your tasks and time stay saved.</small>
+  </section>
+  <main class="page-shell" id="appShell">
+    <nav class="app-nav" aria-label="Main navigation">
+      <span class="brand" aria-label="Sprout"><span aria-hidden="true">✿</span><strong>sprout</strong></span>
+      <div class="nav-links">
+        <a class="nav-button" id="focusNavButton" href="#focus" data-page-link="focus" aria-current="page"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>Focus</a>
+        <a class="nav-button" id="tasksButton" href="#tasks" data-page-link="tasks"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 6 2 2 3-4M11 6h10M3 13h4m4 0h10M3 20h4m4 0h10"/></svg></span>Tasks <small id="taskCount">0</small></a>
+        <a class="nav-button" id="progressButton" href="#progress" data-page-link="progress"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-8M12 16C3 16 3 10 3 8c5 0 9 2 9 8Zm0-3C12 5 17 3 21 3c0 5-1 10-9 10Z"/></svg></span>Progress</a>
+        <a class="nav-button" id="settingsButton" href="#settings" data-page-link="settings"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v9m0 4v5M12 3v3m0 4v11M20 3v11m0 4v3M1 12h6M9 6h6m2 8h6"/></svg></span>Settings</a>
+      </div>
+      <button class="nav-add" id="addHardware" type="button" aria-label="Add a task"><span aria-hidden="true">＋</span><span>Add task</span></button>
+    </nav>
+    <section class="screen app-page" id="focusPage" data-page="focus" aria-label="Focus on one task">
+        <header class="screen-topline">
+          <div class="header-title"><span class="eyebrow">ONE THING AT A TIME</span><strong tabindex="-1">My focus</strong></div>
+          <div class="header-time"><span class="today-label" id="todayLabel"></span><time class="wall-clock" id="wallClock" aria-live="off"></time></div>
+          <button class="mode-select" id="focusModeButton" type="button" aria-label="Choose a time estimate preset for new tasks"><span id="focusModeLabel">New: Focus · 25 min</span><span aria-hidden="true">⌄</span></button>
+        </header>
+
+        <div class="focus-layout">
+          <section class="garden-panel" aria-label="Visual time progress">
+            <div class="garden-note" id="gardenNote">A little time. A little growth.</div>
+            <div class="plant-stage" id="plantStage" data-metaphor="tree">
+              <svg class="plant-svg tree-svg" viewBox="0 0 300 250" role="img" aria-label="A plant growing as time passes">
+                <ellipse cx="150" cy="221" rx="104" ry="12" fill="#25391f" opacity=".11"/>
+                <path class="soil" d="M45 205 Q150 188 255 205 L246 221 Q150 235 54 221Z" fill="#76563a"/>
+                <path d="M63 208 Q150 197 237 208" fill="none" stroke="#9a7853" stroke-width="4" stroke-linecap="round"/>
+                <path class="trunk" d="M147 208 C146 179 151 155 148 129 C146 105 152 91 150 77" fill="none" stroke="#795339" stroke-width="10" stroke-linecap="round"/>
+                <path class="branch" d="M149 147 C131 133 120 118 111 100 M151 131 C169 119 180 105 190 89 M150 112 C141 99 137 88 137 75" fill="none" stroke="#795339" stroke-width="5" stroke-linecap="round"/>
+                <g class="canopy">
+                  <ellipse cx="107" cy="97" rx="25" ry="17" fill="#7eaa63" transform="rotate(25 107 97)"/>
+                  <ellipse cx="193" cy="87" rx="27" ry="18" fill="#64914d" transform="rotate(-30 193 87)"/>
+                  <ellipse cx="138" cy="70" rx="24" ry="17" fill="#a2c879" transform="rotate(35 138 70)"/>
+                  <ellipse cx="165" cy="66" rx="26" ry="19" fill="#7eaa63" transform="rotate(-20 165 66)"/>
+                  <ellipse cx="145" cy="104" rx="29" ry="19" fill="#4e7842"/>
+                  <ellipse cx="175" cy="111" rx="25" ry="16" fill="#5f8a4b" transform="rotate(-18 175 111)"/>
+                  <ellipse cx="119" cy="122" rx="24" ry="16" fill="#709b55" transform="rotate(14 119 122)"/>
+                  <ellipse cx="154" cy="48" rx="22" ry="16" fill="#b5d88a"/>
+                </g>
+                <g class="sprout">
+                  <path d="M150 207 Q151 170 150 134" stroke="#5b8a4a" stroke-width="7" fill="none" stroke-linecap="round"/>
+                  <path d="M149 166 Q115 163 112 138 Q139 137 150 160 M151 151 Q178 147 185 123 Q160 124 150 145 M150 136 Q133 128 135 108 Q152 115 154 132" fill="#8fbd68"/>
+                </g>
+              </svg>
+              <svg class="balloon-svg" viewBox="0 0 300 250" role="img" aria-label="A balloon filling as time passes">
+                <path d="M150 150 C145 177 153 190 150 220" stroke="#8e7757" stroke-width="2" fill="none"/>
+                <path d="M148 220 L152 220 L150 228Z" fill="#8e7757"/>
+                <ellipse cx="150" cy="95" rx="55" ry="70" fill="#c8d9d0" opacity=".62"/>
+                <clipPath id="balloonClip"><ellipse cx="150" cy="95" rx="55" ry="70"/></clipPath>
+                <rect class="balloon-fill" x="95" y="25" width="110" height="140" fill="#79a889" clip-path="url(#balloonClip)"/>
+                <ellipse cx="150" cy="95" rx="55" ry="70" fill="none" stroke="#fff" stroke-width="3" opacity=".76"/>
+                <path d="M134 57 Q144 35 158 41" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+              </svg>
+              <span class="garden-spark spark-one">✦</span><span class="garden-spark spark-two">·</span>
+            </div>
+            <div class="growth-caption"><span id="growthStage">seed</span><span class="growth-divider"></span><span id="growthPercent">0% of estimate</span></div>
+            <p class="plant-level" id="plantLevel">Your garden · seedling</p>
+          </section>
+
+          <section class="task-focus" aria-label="Active task and elapsed stopwatch">
+            <div class="focus-heading"><span class="mode-indicator" id="modeIndicator"><i></i><span>ready</span></span><button class="icon-button" id="taskOptionsButton" type="button" aria-label="Current task options" aria-haspopup="dialog" disabled>•••</button></div>
+            <h1><button class="task-title-button" id="taskTitleButton" type="button" aria-haspopup="dialog"><span id="currentTaskTitle">What would you like to grow?</span></button></h1>
+            <p class="task-subtitle" id="currentTaskSubtitle">Choose one small thing to begin.</p>
+            <div class="clock-row"><div class="clock" id="elapsedClock" aria-live="off">00:00:00</div><span class="clock-label">time<br>spent</span></div>
+            <p class="estimate-note" id="estimateNote">No countdown. Just time you can see.</p>
+            <button class="recovery-link" id="recoveryButton" type="button" hidden>Timer kept running while away · Review time</button>
+          </section>
+        </div>
+
+        <footer class="screen-foot">
+          <div class="daily-progress"><span class="daily-sun" aria-hidden="true">☀</span><span><strong id="dailyGoalText">Today, at your pace</strong><small id="dailyGoalSubtext">A small step counts.</small></span><div class="mini-track" id="dailyGoalProgress" role="progressbar" aria-label="Daily goals" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="dailyProgressBar"></i></div></div>
+          <div class="focus-actions">
+          <button class="button button-soft" id="startButton" type="button">Add a task</button>
+          <button class="button button-soft" id="checkTimeButton" type="button" disabled>Check my time</button>
+          <button class="button button-soft" id="deferCheckinButton" type="button" hidden>Later</button>
+          <button class="button button-done" id="doneButton" type="button" disabled><span aria-hidden="true">✓</span> I’m done</button>
+          </div>
+        </footer>
+    </section>
+<section class="app-page page-view" id="tasksPage" data-page="tasks" aria-labelledby="tasksTitle" hidden>
+    <div class="page-header"><div><span class="eyebrow">ONE THING AT A TIME</span><h1 class="page-heading" tabindex="-1" id="tasksTitle">Your tasks</h1></div></div>
+    <div class="segment-bar" role="tablist" aria-label="Task status"><button type="button" role="tab" id="todoTab" aria-selected="true" aria-controls="fullTaskList" data-task-filter="todo">To do</button><button type="button" role="tab" id="completedTab" aria-selected="false" aria-controls="fullTaskList" data-task-filter="complete" tabindex="-1">Finished tasks <span class="tab-count" id="finishedTaskCount">0</span></button></div>
+    <div class="full-task-list sheet-body" id="fullTaskList" role="tabpanel" aria-labelledby="todoTab"></div>
+    <div class="dialog-actions"><span class="field-hint" id="tasksListHint">Tap a task to start. Use ••• for details.</span><button class="button button-primary" id="listAddButton" type="button">＋ Add a task</button></div>
+  </section>
+<section class="app-page page-view" id="settingsPage" data-page="settings" aria-labelledby="settingsTitle" hidden>
+    <form id="settingsForm">
+      <div class="page-header"><div><span class="eyebrow">MAKE IT YOURS</span><h1 class="page-heading" tabindex="-1" id="settingsTitle">Your settings</h1></div></div>
+      <div class="segment-bar" role="tablist" aria-label="Settings categories"><button type="button" role="tab" id="focusSettingsTab" data-settings-tab="focus" aria-selected="true" aria-controls="focusSettingsPanel">Focus</button><button type="button" role="tab" id="reminderSettingsTab" data-settings-tab="reminders" aria-selected="false" aria-controls="remindersSettingsPanel" tabindex="-1">Reminders</button><button type="button" role="tab" id="comfortSettingsTab" data-settings-tab="comfort" aria-selected="false" aria-controls="comfortSettingsPanel" tabindex="-1">Comfort</button></div>
+      <div class="sheet-body">
+      <section id="focusSettingsPanel" role="tabpanel" aria-labelledby="focusSettingsTab" data-settings-panel="focus">
+      <p class="field-hint">Set a gentle goal. You can change it anytime.</p>
+      <div class="field-grid goal-settings"><label class="field"><span>Daily task goal</span><span class="input-suffix"><input id="dailyTaskTarget" type="number" min="1" max="20"><span>tasks</span></span></label><label class="field"><span>Daily focus goal</span><span class="input-suffix"><input id="dailyFocusTarget" type="number" min="5" max="720"><span>minutes</span></span></label></div>
+      <label class="field"><span>Custom focus estimate</span><span class="input-suffix"><input id="customFocusInput" type="number" min="1" max="240"><span>minutes</span></span></label>
+      </section>
+      <section id="remindersSettingsPanel" role="tabpanel" aria-labelledby="reminderSettingsTab" data-settings-panel="reminders" hidden>
+      <label class="field"><span>Reminder frequency</span><select id="reminderSetting"><option value="0">Reminders off</option><option value="300">Every 5 minutes</option><option value="600">Every 10 minutes</option><option value="900">Every 15 minutes</option><option value="1200">Every 20 minutes</option></select></label>
+      <label class="field"><span>Time-awareness check-ins</span><select id="checkinSetting"><option value="0">Manual only</option><option value="300">Every 5 working minutes</option><option value="600">Every 10 working minutes</option><option value="900">Every 15 working minutes</option><option value="1200">Every 20 working minutes</option></select></label>
+      <p class="field-hint">When a check-in is due, Check my time changes to Check-in ready. Keep working, check when ready, or use Later to wait another interval. Only opening a check-in pauses the stopwatch. Cues work while Sprout is open.</p>
+      </section>
+      <section id="comfortSettingsPanel" role="tabpanel" aria-labelledby="comfortSettingsTab" data-settings-panel="comfort" hidden>
+      <label class="field"><span>Time visual</span><select id="metaphorSetting"><option value="tree">Sprout to tree</option><option value="balloon">A balloon filling</option></select></label>
+      <label class="field"><span>Visual detail</span><select id="visualSetting"><option value="full">Plant and elapsed-time growth</option><option value="quiet">Simple stopwatch only</option></select></label>
+      <div class="setting-toggles"><label><span><strong>Sound</strong><small>A soft chime for gentle reminders</small></span><input id="soundSetting" type="checkbox" role="switch"></label><label><span><strong>Vibration</strong><small>A small haptic cue when supported</small></span><input id="vibrationSetting" type="checkbox" role="switch"></label><label><span><strong>Reduced motion</strong><small>Keep transitions still and gentle</small></span><input id="motionSetting" type="checkbox" role="switch"></label></div>
+      </section>
+      <section id="dataSettingsPanel" role="tabpanel" aria-labelledby="dataSettingsTab" data-settings-panel="data" hidden>
+        <p class="field-hint">Keep a copy of tasks, time, check-ins, corrections, and preferences. Backups stay on your device. Restore replaces this browser’s saved data after your confirmation.</p>
+        <div class="backup-actions"><button class="button button-primary" id="exportBackupButton" type="button">Download backup</button><button class="button button-soft" id="importBackupButton" type="button">Choose backup</button></div>
+        <input id="backupFileInput" type="file" accept="application/json,.json" hidden>
+        <p class="field-hint" id="backupStatus" role="status"></p>
+        <p class="field-hint">Install Sprout from your browser’s Install app or Add to Home Screen menu. Open it online once before using it offline.</p>
+      </section>
+      <p class="privacy-note">Saved on this device. No account needed.</p>
+      </div>
+      <div class="dialog-actions"><button class="button button-primary" id="saveSettingsButton" type="button">Save preferences</button></div>
+    </form>
+  </section>
+<section class="app-page page-view" id="progressPage" data-page="progress" aria-labelledby="progressTitle" hidden>
+    <div class="page-header"><div><span class="eyebrow">A GARDEN OF LITTLE WINS</span><h1 class="page-heading" tabindex="-1" id="progressTitle">Your progress</h1></div></div>
+    <div class="segment-bar" role="tablist" aria-label="Progress categories"><button type="button" role="tab" id="overviewProgressTab" data-progress-tab="overview" aria-selected="true" aria-controls="overviewProgressPanel">Overview</button><button type="button" role="tab" id="timeProgressTab" data-progress-tab="time" aria-selected="false" aria-controls="timeProgressPanel" tabindex="-1">Time awareness</button><button type="button" role="tab" id="gardenProgressTab" data-progress-tab="garden" aria-selected="false" aria-controls="gardenProgressPanel" tabindex="-1">My garden</button></div>
+    <div class="sheet-body" id="progressScroll"><label class="field summary-range" id="summaryRangeField" hidden><span>Show time for</span><select id="summaryRange"><option value="today">Today</option><option value="week">Last seven days</option></select></label><div id="progressContent"></div></div>
+  </section>
+  </main>
+
+  <dialog class="dialog" id="taskDialog" aria-labelledby="taskDialogTitle">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-top"><div><span class="eyebrow">MAKE ROOM FOR IT</span><h2 id="taskDialogTitle">Add a task</h2></div><button class="close-button" type="button" data-close="taskDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="editingTaskId">
+      <div class="sheet-body">
+      <p class="field-hint">Start small. You can add more tasks later.</p>
+      <label class="field"><span>What’s one thing to do?</span><input id="taskTitleInput" maxlength="90" placeholder="e.g. Read one page of biology notes" required autocomplete="off" enterkeyhint="next"></label>
+      <div class="field-grid">
+        <label class="field"><span>Estimated time</span><span class="input-suffix"><input id="taskEstimateInput" type="number" min="1" max="600" value="25" required><span>minutes</span></span></label>
+        <label class="field"><span>Priority</span><select id="taskPriorityInput"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label>
+      </div>
+      <details class="optional-settings" id="taskScheduleDetails"><summary>Schedule a start <span>Optional</span></summary>
+      <label class="field"><span>When would you like to start?</span><input id="taskScheduleInput" type="datetime-local"></label>
+      <p class="field-hint">Leave the time blank to start whenever you’re ready.</p>
+      </details>
+      </div>
+      <div class="dialog-actions"><button class="button button-soft" id="saveLaterButton" type="submit">Save for later</button><button class="button button-primary" id="saveTaskButton" type="submit">Save & start</button></div>
+    </form>
+  </dialog>
+
+  
+
+  <dialog class="dialog checkin-dialog" id="checkinDialog" aria-labelledby="checkinTitle">
+    <form id="checkinForm" method="dialog">
+      <div class="dialog-top"><div><span class="eyebrow">A MOMENT TO NOTICE</span><h2 id="checkinTitle">How long did that feel?</h2></div><button class="close-button" id="cancelCheckinButton" type="button" aria-label="Back to task">×</button></div>
+      <div class="sheet-body checkin-body">
+      <p id="checkinTaskName" class="dialog-copy"></p>
+      <label class="field" id="guessField"><span>Your estimate of total time spent</span><span class="input-suffix"><input id="timeGuessInput" type="number" min="0" step="0.1" placeholder="Your best guess" inputmode="decimal"><span>minutes</span></span></label>
+      <div id="checkinResult" class="checkin-result" aria-live="polite" hidden></div>
+      </div>
+      <div class="dialog-actions"><button class="button button-soft" value="skip" id="skipCheckinButton" type="button">Skip estimate</button><button class="button button-primary" id="compareCheckinButton" value="compare" type="submit">Compare time</button></div>
+    </form>
+  </dialog>
+
+  
+
+  
+
+  <dialog class="dialog reminder-dialog" id="reminderDialog" aria-labelledby="reminderTitle">
+    <div class="dialog-top"><div><span class="eyebrow">A GENTLE REMINDER</span><h2 id="reminderTitle">Still working on this?</h2></div></div><div class="sheet-body"><p class="dialog-copy" id="reminderTaskName"></p></div>
+    <div class="dialog-actions reminder-actions"><button class="button button-soft" id="reminderPauseButton" type="button">Pause</button><button class="button button-soft" id="reminderDoneButton" type="button">I’m finished</button><button class="button button-primary" id="reminderContinueButton" type="button">Keep going</button></div>
+  </dialog>
+
+  <dialog class="dialog compact-dialog" id="taskOptionsDialog" aria-labelledby="taskOptionsTitle"><div class="dialog-top"><h2 id="taskOptionsTitle">Task details</h2><button class="close-button" type="button" data-close="taskOptionsDialog" aria-label="Close">×</button></div><div class="sheet-body option-list"><p class="task-detail-title" id="taskDetailName"></p><p class="field-hint" id="taskDetailMeta"></p><button class="option-button" id="startOptionButton" type="button">Start task</button><button class="option-button" id="finishOptionButton" type="button">Finish task <span aria-hidden="true">✓</span></button><button class="option-button" id="editCurrentButton" type="button">Edit task <span aria-hidden="true">↗</span></button><button class="option-button" id="nextButton" type="button" hidden>Start next task <span aria-hidden="true">→</span></button><button class="option-button danger-text" id="deleteCurrentButton" type="button">Remove task <span aria-hidden="true">−</span></button></div></dialog>
+  <dialog class="dialog compact-dialog" id="deleteDialog" aria-labelledby="deleteTitle"><div class="dialog-top"><h2 id="deleteTitle">Remove this task?</h2><button class="close-button" type="button" data-close="deleteDialog" aria-label="Close">×</button></div><div class="sheet-body"><p class="dialog-copy" id="deleteTaskName"></p><p class="field-hint">Tracked time and earned progress stay in your history.</p></div><div class="dialog-actions"><button class="button button-soft" data-close="deleteDialog" type="button" autofocus>Keep task</button><button class="button button-danger" id="confirmDeleteButton" type="button">Remove task</button></div></dialog>
+  <dialog class="dialog compact-dialog" id="modeDialog" aria-labelledby="modeTitle"><div class="dialog-top"><h2 id="modeTitle">New task preset</h2><button class="close-button" type="button" data-close="modeDialog" aria-label="Close">×</button></div><div class="sheet-body option-list" aria-label="Mode presets"><button class="option-button" type="button" data-mode="focus">Focus <span>25 min</span></button><button class="option-button" type="button" data-mode="break">Break <span>5 min</span></button><button class="option-button" type="button" data-mode="custom">Custom <span id="customModeHint">30 min</span></button><p class="field-hint">Sets the estimate for new tasks. Your current task keeps its time.</p></div></dialog>
+
+  <dialog class="dialog compact-dialog" id="timeReviewDialog" aria-labelledby="timeReviewTitle">
+    <form id="timeReviewForm"><div class="dialog-top"><h2 id="timeReviewTitle">Review recorded time</h2><button class="close-button" type="button" data-close="timeReviewDialog" aria-label="Close">×</button></div>
+    <div class="sheet-body"><p class="field-hint" id="timeReviewContext"></p><label class="field"><span>Total working time in minutes</span><input id="correctedMinutesInput" type="number" min="0" max="525600" step="any" required inputmode="decimal"></label><label class="field"><span>Note (optional)</span><input id="correctionReasonInput" maxlength="160" placeholder="e.g. Timer ran during lunch"></label><p class="field-hint">Saving adjusts task time and summaries. Original check-in observations stay unchanged. Every correction is recorded in Time awareness history. The task stays paused.</p></div>
+    <div class="dialog-actions"><button class="button button-soft" type="button" data-close="timeReviewDialog">Keep recorded time</button><button class="button button-primary" type="submit">Save correction</button></div></form>
+  </dialog>
+  <dialog class="dialog compact-dialog" id="restoreDialog" aria-labelledby="restoreTitle"><div class="dialog-top"><h2 id="restoreTitle">Replace saved data?</h2><button class="close-button" type="button" data-close="restoreDialog" aria-label="Close">×</button></div><div class="sheet-body"><p class="dialog-copy" id="restoreSummary"></p><p class="field-hint">This replaces tasks, time, preferences, and drafts in this browser. Download your current backup first if you need it. Restored running tasks are paused at the backup’s saved time, so time spent away is never added.</p><button class="button button-soft" type="button" id="exportBeforeRestoreButton">Download current backup</button></div><div class="dialog-actions"><button class="button button-soft" type="button" data-close="restoreDialog">Keep current data</button><button class="button button-danger" type="button" id="confirmRestoreButton">Replace with backup</button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
+  <script src="/app.js" defer></script>
+  <script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
+</body>
+</html>
